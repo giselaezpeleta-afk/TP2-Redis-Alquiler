@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Capitulos - The Mandalorian </title>
+        
+        <!--estilos-->
+        <style>
+            body {
+                font-family:Arial; 
+                background-color:#f4f4f4; 
+                text-align:center;
+            }
+            .card {
+                background:white;
+                margin:10px;
+                padding:15px;
+                border-radius:10px;
+                display:inline-block;
+                width:250px;
+                box-shadow:0 0 5px gray;
+            }
+            .disponible{
+                color:green;
+            }
+            .reservado{
+                color:orange;
+            }
+            .alquilado{
+                color:red;
+            }
+
+            button{
+                margin-top: 10px;
+                padding: 5px 10px;
+                border: none;
+                border-radius: 5px;
+                cursor:pointer;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Capitulos - The Mandalorian</h1>
+        <div id="lista"></div>
+        
+        <!--Contenido + JAVASCRIPT-->
+        <script>
+                async function cargar(){
+                let res= await fetch ('/capitulos');
+                let data=await res.json();
+                let html="";
+                data.forEach(function(c) {
+                    html += "<div class= 'card'>" +
+                    "<h3>Capitulo "+c.id+"</h3>"+
+                    "<p>" +c.titulo+"</p>" +
+                    "<p class= '"+c.estado+"'>"+c.estado+"</p>"+
+                    "<button onclick='alquilar("+c.id+")'>Alquilar</button>"+
+                    "<button onclick='confirmar("+c.id+")'>Confirmar</button>"+
+                    "</div>";
+                });
+                document.getElementById("lista").innerHTML=html;
+            }
+
+            async function alquilar(id){
+                await fetch("/alquilar/"+id, {method: 'POST'});
+                cargar();
+                setTimeout(cargar, 61000) //cada 61 seg refresca la lista
+            }
+
+            async function confirmar(id){
+            await fetch("/confirmar/"+id+"/1000"); 
+            cargar();
+            }
+            cargar();
+        </script>
+
+
+    </body>
+</html>
+
+
+
+
+
